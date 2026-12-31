@@ -404,6 +404,212 @@ function copyResult() {
 
 </script>
 
+
+let result = null;
+
+let isDrawing = false;
+
+function shuffle(arr) {
+
+  const a = [...arr];
+
+  for (let i = a.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [a[i], a[j]] = [a[j], a[i]];
+
+  }
+
+  return a;
+
+}
+
+function draw() {
+
+  if (isDrawing) return;
+
+  const teams = document.getElementById("teams")
+
+    .value.split("\n")
+
+    .map(x => x.trim())
+
+    .filter(Boolean);
+
+  if (teams.length !== 24) {
+
+    alert("Cần nhập chính xác 24 đội!");
+
+    return;
+
+  }
+
+  if (new Set(teams).size !== 24) {
+
+    alert("Có đội bị trùng tên!");
+
+    return;
+
+  }
+
+  isDrawing = true;
+
+  const names = ["A", "B", "C", "D"];
+
+  result = { A: [], B: [], C: [], D: [] };
+
+  // Xáo trộn 24 đội
+
+  const shuffledTeams = shuffle(teams);
+
+  // Tạo 24 vị trí bảng, mỗi bảng có 6 vị trí
+
+  const slots = shuffle([
+
+    ...Array(6).fill("A"),
+
+    ...Array(6).fill("B"),
+
+    ...Array(6).fill("C"),
+
+    ...Array(6).fill("D")
+
+  ]);
+
+  let index = 0;
+
+  render();
+
+  document.getElementById("status").textContent =
+
+    "🎲 BẮT ĐẦU LỄ BỐC THĂM!";
+
+  function nextDraw() {
+
+    if (index >= 24) {
+
+      isDrawing = false;
+
+      document.getElementById("status").textContent =
+
+        "🎉 HOÀN THÀNH! 24 ĐỘI ĐÃ ĐƯỢC CHIA BẢNG!";
+
+      return;
+
+    }
+
+    const team = shuffledTeams[index];
+
+    const group = slots[index];
+
+    result[group].push(team);
+
+    render();
+
+    document.getElementById("status").textContent =
+
+      `🎲 Lượt ${index + 1}/24: ${team} → BẢNG ${group}`;
+
+    index++;
+
+    // Mỗi 1 giây bốc một đội
+
+    setTimeout(nextDraw, 1000);
+
+  }
+
+  nextDraw();
+
+}
+
+function render() {
+
+  document.getElementById("tables").innerHTML =
+
+    ["A", "B", "C", "D"].map(name => `
+
+      <div class="group">
+
+        <h2>BẢNG ${name}</h2>
+
+        ${result[name].map((team, i) => `
+
+          <div class="team">
+
+            <span class="number">${i + 1}.</span>
+
+            <span>${escapeHTML(team)}</span>
+
+          </div>
+
+        `).join("")}
+
+        ${result[name].length === 0
+
+          ? '<div class="team empty">Đang chờ bốc thăm...</div>'
+
+          : ''}
+
+      </div>
+
+    `).join("");
+
+}
+
+function escapeHTML(s) {
+
+  return s.replace(/[&<>"']/g, c => ({
+
+    "&":"&amp;",
+
+    "<":"&lt;",
+
+    ">":"&gt;",
+
+    '"':"&quot;",
+
+    "'":"&#39;"
+
+  })[c]);
+
+}
+
+function copyResult() {
+
+  if (!result ||
+
+      ["A","B","C","D"].some(g => result[g].length !== 6)) {
+
+    alert("Hãy đợi bốc thăm hoàn thành!");
+
+    return;
+
+  }
+
+  const text = ["VỊT ANH BADMINTON", ""];
+
+  ["A","B","C","D"].forEach(g => {
+
+    text.push("BẢNG " + g);
+
+    result[g].forEach((team, i) =>
+
+      text.push(`${i + 1}. ${team}`)
+
+    );
+
+    text.push("");
+
+  });
+
+  navigator.clipboard.writeText(text.join("\n"))
+
+    .then(() => alert("Đã sao chép kết quả!"))
+
+    .catch(() => alert("Không thể sao chép kết quả."));
+
+}
 </body>
 
 </html>
