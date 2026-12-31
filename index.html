@@ -14,31 +14,65 @@
 
 <style>
 
-* { box-sizing: border-box; }
+* {
+
+  box-sizing: border-box;
+
+}
 
 body {
 
   margin: 0;
 
-  padding: 20px;
+  padding: 18px;
 
   font-family: Arial, sans-serif;
 
-  color: white;
+  background: linear-gradient(135deg,#07172c,#123b52,#07172c);
 
-  background: linear-gradient(135deg,#071b35,#123d54,#071b35);
+  color: white;
 
   min-height: 100vh;
 
 }
 
-.container { max-width: 1000px; margin: auto; }
+.container {
 
-header { text-align: center; padding: 25px 0; }
+  max-width: 1050px;
 
-h1 { color: #ffd54a; font-size: 32px; margin: 5px; }
+  margin: auto;
 
-.subtitle { color: #c8d8e8; }
+}
+
+header {
+
+  text-align: center;
+
+  padding: 25px 0;
+
+}
+
+header h1 {
+
+  color: #ffd34e;
+
+  font-size: 34px;
+
+  margin: 5px 0;
+
+  letter-spacing: 1px;
+
+}
+
+.subtitle {
+
+  color: #c5d7e8;
+
+  font-size: 14px;
+
+  letter-spacing: 2px;
+
+}
 
 .info {
 
@@ -46,27 +80,71 @@ h1 { color: #ffd54a; font-size: 32px; margin: 5px; }
 
   border: 1px solid #ffffff30;
 
-  padding: 15px;
+  padding: 17px;
 
-  border-radius: 12px;
+  border-radius: 13px;
 
   text-align: center;
+
+  line-height: 1.8;
 
   margin-bottom: 20px;
 
 }
 
-button {
+.section-title {
 
-  border: 0;
-
-  border-radius: 10px;
-
-  padding: 14px 22px;
+  font-size: 17px;
 
   font-weight: bold;
 
-  font-size: 16px;
+  margin: 22px 0 10px;
+
+  color: #ffd34e;
+
+}
+
+textarea {
+
+  width: 100%;
+
+  min-height: 180px;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid #526b7d;
+
+  background: #102b40;
+
+  color: white;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  resize: vertical;
+
+}
+
+textarea:disabled {
+
+  opacity: 0.7;
+
+}
+
+button {
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 14px 20px;
+
+  font-weight: bold;
+
+  font-size: 15px;
 
   cursor: pointer;
 
@@ -74,17 +152,141 @@ button {
 
 }
 
-.draw {
+button:disabled {
 
-  background: #ffd54a;
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+.draw-btn {
+
+  background: #ffd34e;
 
   color: #14263a;
 
 }
 
-.secondary { background: #ffffff20; color: white; }
+.copy-btn {
 
-.actions { text-align: center; margin: 20px 0; }
+  background: #168a72;
+
+  color: white;
+
+}
+
+.reset-btn {
+
+  background: #ffffff25;
+
+  color: white;
+
+}
+
+.actions {
+
+  text-align: center;
+
+  margin: 22px 0;
+
+}
+
+.status {
+
+  text-align: center;
+
+  color: #ffd34e;
+
+  font-weight: bold;
+
+  min-height: 25px;
+
+  margin: 15px 0;
+
+}
+
+.progress-wrap {
+
+  height: 9px;
+
+  background: #ffffff20;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin: 10px 0 20px;
+
+}
+
+.progress {
+
+  height: 100%;
+
+  width: 0%;
+
+  background: linear-gradient(90deg,#ffd34e,#ff9c35);
+
+  transition: width .3s;
+
+}
+
+.current-draw {
+
+  background: linear-gradient(135deg,#164e59,#167b70);
+
+  border: 1px solid #ffffff30;
+
+  border-radius: 16px;
+
+  padding: 24px 12px;
+
+  text-align: center;
+
+  margin: 20px 0;
+
+  min-height: 145px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+}
+
+.current-draw small {
+
+  color: #d5e8e8;
+
+  letter-spacing: 2px;
+
+}
+
+.current-draw h2 {
+
+  color: #ffd34e;
+
+  font-size: 25px;
+
+  margin: 0;
+
+}
+
+.current-draw p {
+
+  margin: 0;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+}
 
 .tables {
 
@@ -93,6 +295,8 @@ button {
   grid-template-columns: repeat(2,1fr);
 
   gap: 16px;
+
+  margin-top: 18px;
 
 }
 
@@ -110,27 +314,37 @@ button {
 
 .group h2 {
 
+  text-align: center;
+
   margin: 0;
 
-  padding: 13px;
-
-  text-align: center;
+  padding: 15px;
 
   background: #167c70;
 
-  color: white;
+}
+
+.group:nth-child(2) h2 {
+
+  background: #2366a0;
 
 }
 
-.group:nth-child(2) h2 { background: #2366a0; }
+.group:nth-child(3) h2 {
 
-.group:nth-child(3) h2 { background: #a05b24; }
+  background: #a05b24;
 
-.group:nth-child(4) h2 { background: #7449a3; }
+}
+
+.group:nth-child(4) h2 {
+
+  background: #7449a3;
+
+}
 
 .team {
 
-  padding: 12px;
+  padding: 13px;
 
   border-bottom: 1px solid #ffffff20;
 
@@ -138,37 +352,113 @@ button {
 
   gap: 12px;
 
-}
+  align-items: center;
 
-.number { color: #ffd54a; font-weight: bold; }
-
-.empty { color: #aebdca; font-style: italic; }
-
-#status { text-align:center; color:#ffd54a; min-height:24px; }
-
-textarea {
-
-  width: 100%;
-
-  min-height: 180px;
-
-  border-radius: 10px;
-
-  padding: 14px;
-
-  font-size: 15px;
-
-  line-height: 1.6;
+  animation: appear .4s ease;
 
 }
 
-label { display:block; margin: 20px 0 8px; font-weight:bold; }
+.team:last-child {
+
+  border-bottom: none;
+
+}
+
+.number {
+
+  color: #ffd34e;
+
+  font-weight: bold;
+
+  min-width: 20px;
+
+}
+
+.empty {
+
+  color: #aebdca;
+
+  font-style: italic;
+
+}
+
+.count {
+
+  text-align: center;
+
+  font-size: 12px;
+
+  color: #c5d7e8;
+
+  padding: 9px;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(12px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #9eb4c6;
+
+  font-size: 12px;
+
+  padding: 30px 0 15px;
+
+}
 
 @media(max-width:600px) {
 
-  .tables { grid-template-columns: 1fr; }
+  body {
 
-  h1 { font-size: 25px; }
+    padding: 12px;
+
+  }
+
+  header h1 {
+
+    font-size: 25px;
+
+  }
+
+  .tables {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  button {
+
+    width: 100%;
+
+    margin: 5px 0;
+
+  }
+
+  .current-draw h2 {
+
+    font-size: 21px;
+
+  }
 
 }
 
@@ -190,16 +480,19 @@ label { display:block; margin: 20px 0 8px; font-weight:bold; }
 
 <div class="info">
 
-  <strong>24 ĐỘI THI ĐẤU</strong><br>
+  <strong>GIẢI ĐẤU CẦU LÔNG VỊT ANH</strong><br>
 
-  4 BẢNG A - B - C - D | 6 ĐỘI MỖI BẢNG
+  24 ĐỘI THAM GIA<br>
+
+  4 BẢNG A - B - C - D<br>
+
+  MỖI BẢNG 6 ĐỘI
 
 </div>
 
-<label>📋 DANH SÁCH 24 ĐỘI (mỗi dòng một đội)</label>
+<div class="section-title">📋 DANH SÁCH 24 ĐỘI THAM GIA</div>
 
-<textarea id="teams">
-Trần Minh Hiếu / Tiến Hải
+<textarea id="teams">Trần Minh Hiếu / Tiến Hải
 
 Lê Văn Hiếu / Đặng Duy Hoàng
 
@@ -245,193 +538,159 @@ Văn Hoàng / Nguyễn Hiếu
 
 Khải / Phan Anh
 
-Văn Cường / Văn Chung
-</textarea>
+Văn Cường / Văn Chung</textarea>
 
 <div class="actions">
 
-  <button class="draw" onclick="draw()">🎲 BẮT ĐẦU BỐC THĂM</button>
+  <button class="draw-btn" id="drawBtn" onclick="startDraw()">
 
-  <button class="secondary" onclick="copyResult()">📋 SAO CHÉP KẾT QUẢ</button>
+    🎲 BẮT ĐẦU BỐC THĂM
+
+  </button>
+
+  <button class="copy-btn" id="copyBtn" onclick="copyResult()" disabled>
+
+    📋 SAO CHÉP KẾT QUẢ
+
+  </button>
+
+  <button class="reset-btn" id="resetBtn" onclick="resetDraw()">
+
+    ↻ LÀM MỚI
+
+  </button>
 
 </div>
 
-<div id="status">Sẵn sàng bốc thăm!</div>
+<div class="status" id="status">
+
+  SẴN SÀNG BẮT ĐẦU BỐC THĂM!
+
+</div>
+
+<div class="progress-wrap">
+
+  <div class="progress" id="progress"></div>
+
+</div>
+
+<div class="current-draw">
+
+  <small id="drawNumber">CHƯA BẮT ĐẦU</small>
+
+  <h2 id="currentTeam">🎲 VỊT ANH BADMINTON</h2>
+
+  <p id="currentGroup">Chờ kết quả bốc thăm...</p>
+
+</div>
+
+<div class="section-title">🏆 KẾT QUẢ CHIA BẢNG</div>
 
 <div class="tables" id="tables">
 
-  <div class="group"><h2>BẢNG A</h2><div class="empty team">Chưa bốc thăm</div></div>
+  <div class="group">
 
-  <div class="group"><h2>BẢNG B</h2><div class="empty team">Chưa bốc thăm</div></div>
+    <h2>BẢNG A</h2>
 
-  <div class="group"><h2>BẢNG C</h2><div class="empty team">Chưa bốc thăm</div></div>
+    <div class="team empty">Đang chờ bốc thăm...</div>
 
-  <div class="group"><h2>BẢNG D</h2><div class="empty team">Chưa bốc thăm</div></div>
+    <div class="count">0 / 6 ĐỘI</div>
+
+  </div>
+
+  <div class="group">
+
+    <h2>BẢNG B</h2>
+
+    <div class="team empty">Đang chờ bốc thăm...</div>
+
+    <div class="count">0 / 6 ĐỘI</div>
+
+  </div>
+
+  <div class="group">
+
+    <h2>BẢNG C</h2>
+
+    <div class="team empty">Đang chờ bốc thăm...</div>
+
+    <div class="count">0 / 6 ĐỘI</div>
+
+  </div>
+
+  <div class="group">
+
+    <h2>BẢNG D</h2>
+
+    <div class="team empty">Đang chờ bốc thăm...</div>
+
+    <div class="count">0 / 6 ĐỘI</div>
+
+  </div>
 
 </div>
+
+<footer>
+
+  VỊT ANH BADMINTON © 2026<br>
+
+  CHÚC CÁC ĐỘI THI ĐẤU THÀNH CÔNG!
+
+</footer>
 
 </div>
 
 <script>
 
-let result = null;
+const groups = ["A","B","C","D"];
 
-function draw() {
+let result = {
 
-  const teams = document.getElementById("teams")
+  A: [],
 
-    .value.split("\n").map(x => x.trim()).filter(Boolean);
+  B: [],
 
-  if (teams.length !== 24) {
+  C: [],
 
-    alert("Vui lòng nhập chính xác 24 đội!");
+  D: []
 
-    return;
+};
 
-  }
+let drawing = false;
 
-  if (new Set(teams).size !== 24) {
+let completed = false;
 
-    alert("Danh sách có tên đội bị trùng. Hãy kiểm tra lại!");
+let timer = null;
 
-    return;
+// XÁO TRỘN NGẪU NHIÊN
 
-  }
+function shuffle(array) {
 
-  // Xáo trộn ngẫu nhiên
+  const arr = [...array];
 
-  const shuffled = [...teams];
-
-  for (let i = shuffled.length - 1; i > 0; i--) {
+  for (let i = arr.length - 1; i > 0; i--) {
 
     const j = Math.floor(Math.random() * (i + 1));
 
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [arr[i], arr[j]] = [arr[j], arr[i]];
 
   }
 
-  result = {};
-
-  const names = ["A","B","C","D"];
-
-  names.forEach((name, i) => {
-
-    result[name] = shuffled.slice(i * 6, i * 6 + 6);
-
-  });
-
-  render();
-
-  document.getElementById("status").textContent =
-
-    "🎉 BỐC THĂM THÀNH CÔNG!";
+  return arr;
 
 }
 
-function render() {
+// BẮT ĐẦU BỐC THĂM
 
-  document.getElementById("tables").innerHTML =
+function startDraw() {
 
-    ["A","B","C","D"].map(name => `
-
-      <div class="group">
-
-        <h2>BẢNG ${name}</h2>
-
-        ${result[name].map((team,i) => `
-
-          <div class="team">
-
-            <span class="number">${i+1}.</span>
-
-            <span>${escapeHTML(team)}</span>
-
-          </div>
-
-        `).join("")}
-
-      </div>
-
-    `).join("");
-
-}
-
-function escapeHTML(s) {
-
-  return s.replace(/[&<>"']/g, c => ({
-
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-
-    '"':"&quot;", "'":"&#39;"
-
-  })[c]);
-
-}
-
-function copyResult() {
-
-  if (!result) {
-
-    alert("Bro hãy bốc thăm trước!");
-
-    return;
-
-  }
-
-  const text = ["VỊT ANH BADMINTON", ""];
-
-  ["A","B","C","D"].forEach(name => {
-
-    text.push("BẢNG " + name);
-
-    result[name].forEach((team,i) =>
-
-      text.push((i+1) + ". " + team)
-
-    );
-
-    text.push("");
-
-  });
-
-  navigator.clipboard.writeText(text.join("\n"))
-
-    .then(() => alert("Đã sao chép kết quả!"))
-
-    .catch(() => alert("Không thể sao chép. Hãy thử trên trình duyệt khác."));
-
-}
-
-</script>
-
-
-let result = null;
-
-let isDrawing = false;
-
-function shuffle(arr) {
-
-  const a = [...arr];
-
-  for (let i = a.length - 1; i > 0; i--) {
-
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [a[i], a[j]] = [a[j], a[i]];
-
-  }
-
-  return a;
-
-}
-
-function draw() {
-
-  if (isDrawing) return;
+  if (drawing) return;
 
   const teams = document.getElementById("teams")
 
-    .value.split("\n")
+    .value
+
+    .split("\n")
 
     .map(x => x.trim())
 
@@ -439,7 +698,7 @@ function draw() {
 
   if (teams.length !== 24) {
 
-    alert("Cần nhập chính xác 24 đội!");
+    alert("Danh sách phải có chính xác 24 đội!");
 
     return;
 
@@ -447,23 +706,41 @@ function draw() {
 
   if (new Set(teams).size !== 24) {
 
-    alert("Có đội bị trùng tên!");
+    alert("Có tên đội bị trùng! Vui lòng kiểm tra lại.");
 
     return;
 
   }
 
-  isDrawing = true;
+  drawing = true;
 
-  const names = ["A", "B", "C", "D"];
+  completed = false;
 
-  result = { A: [], B: [], C: [], D: [] };
+  document.getElementById("drawBtn").disabled = true;
+
+  document.getElementById("copyBtn").disabled = true;
+
+  document.getElementById("teams").disabled = true;
+
+  result = {
+
+    A: [],
+
+    B: [],
+
+    C: [],
+
+    D: []
+
+  };
 
   // Xáo trộn 24 đội
 
   const shuffledTeams = shuffle(teams);
 
-  // Tạo 24 vị trí bảng, mỗi bảng có 6 vị trí
+  // Xáo trộn 24 vị trí bảng
+
+  // Mỗi bảng luôn có đúng 6 vị trí
 
   const slots = shuffle([
 
@@ -483,17 +760,15 @@ function draw() {
 
   document.getElementById("status").textContent =
 
-    "🎲 BẮT ĐẦU LỄ BỐC THĂM!";
+    "🎲 LỄ BỐC THĂM CHÍNH THỨC BẮT ĐẦU!";
+
+  // BỐC TỪNG ĐỘI
 
   function nextDraw() {
 
     if (index >= 24) {
 
-      isDrawing = false;
-
-      document.getElementById("status").textContent =
-
-        "🎉 HOÀN THÀNH! 24 ĐỘI ĐÃ ĐƯỢC CHIA BẢNG!";
+      finishDraw();
 
       return;
 
@@ -505,17 +780,31 @@ function draw() {
 
     result[group].push(team);
 
-    render();
+    document.getElementById("drawNumber").textContent =
+
+      "LƯỢT BỐC THĂM " + (index + 1) + " / 24";
+
+    document.getElementById("currentTeam").textContent =
+
+      team;
+
+    document.getElementById("currentGroup").textContent =
+
+      "🎉 ĐƯỢC XẾP VÀO BẢNG " + group;
 
     document.getElementById("status").textContent =
 
-      `🎲 Lượt ${index + 1}/24: ${team} → BẢNG ${group}`;
+      "ĐÃ BỐC ĐƯỢC " + (index + 1) + " / 24 ĐỘI";
+
+    document.getElementById("progress").style.width =
+
+      ((index + 1) / 24 * 100) + "%";
+
+    render();
 
     index++;
 
-    // Mỗi 1 giây bốc một đội
-
-    setTimeout(nextDraw, 1000);
+    timer = setTimeout(nextDraw, 1000);
 
   }
 
@@ -523,93 +812,250 @@ function draw() {
 
 }
 
+// HIỂN THỊ KẾT QUẢ
+
 function render() {
 
   document.getElementById("tables").innerHTML =
 
-    ["A", "B", "C", "D"].map(name => `
+    groups.map(group => {
 
-      <div class="group">
+      const teams = result[group];
 
-        <h2>BẢNG ${name}</h2>
+      return `
 
-        ${result[name].map((team, i) => `
+        <div class="group">
 
-          <div class="team">
+          <h2>BẢNG ${group}</h2>
 
-            <span class="number">${i + 1}.</span>
+          ${
 
-            <span>${escapeHTML(team)}</span>
+            teams.length
+
+            ? teams.map((team, i) => `
+
+                <div class="team">
+
+                  <span class="number">${i + 1}.</span>
+
+                  <span>${escapeHTML(team)}</span>
+
+                </div>
+
+              `).join("")
+
+            : `
+
+                <div class="team empty">
+
+                  Đang chờ bốc thăm...
+
+                </div>
+
+              `
+
+          }
+
+          <div class="count">
+
+            ${teams.length} / 6 ĐỘI
 
           </div>
 
-        `).join("")}
+        </div>
 
-        ${result[name].length === 0
+      `;
 
-          ? '<div class="team empty">Đang chờ bốc thăm...</div>'
-
-          : ''}
-
-      </div>
-
-    `).join("");
+    }).join("");
 
 }
 
-function escapeHTML(s) {
+// CHỐNG HIỂN THỊ MÃ HTML TRONG TÊN ĐỘI
 
-  return s.replace(/[&<>"']/g, c => ({
+function escapeHTML(text) {
 
-    "&":"&amp;",
+  return text.replace(/[&<>"']/g, char => ({
 
-    "<":"&lt;",
+    "&": "&amp;",
 
-    ">":"&gt;",
+    "<": "&lt;",
 
-    '"':"&quot;",
+    ">": "&gt;",
 
-    "'":"&#39;"
+    '"': "&quot;",
 
-  })[c]);
+    "'": "&#39;"
+
+  })[char]);
 
 }
+
+// KẾT THÚC BỐC THĂM
+
+function finishDraw() {
+
+  drawing = false;
+
+  completed = true;
+
+  document.getElementById("drawBtn").disabled = false;
+
+  document.getElementById("copyBtn").disabled = false;
+
+  document.getElementById("status").textContent =
+
+    "🏆 HOÀN THÀNH BỐC THĂM! CHÚC MỪNG 24 ĐỘI!";
+
+  document.getElementById("drawNumber").textContent =
+
+    "KẾT QUẢ CHÍNH THỨC";
+
+  document.getElementById("currentTeam").textContent =
+
+    "🎉 ĐÃ BỐC ĐỦ 24 ĐỘI";
+
+  document.getElementById("currentGroup").textContent =
+
+    "4 BẢNG ĐÃ HOÀN THÀNH!";
+
+}
+
+// SAO CHÉP KẾT QUẢ
 
 function copyResult() {
 
-  if (!result ||
+  if (!completed) {
 
-      ["A","B","C","D"].some(g => result[g].length !== 6)) {
-
-    alert("Hãy đợi bốc thăm hoàn thành!");
+    alert("Hãy chờ bốc thăm hoàn thành!");
 
     return;
 
   }
 
-  const text = ["VỊT ANH BADMINTON", ""];
+  let output = "🏸 VỊT ANH BADMINTON\n";
 
-  ["A","B","C","D"].forEach(g => {
+  output += "KẾT QUẢ BỐC THĂM CHIA BẢNG\n\n";
 
-    text.push("BẢNG " + g);
+  groups.forEach(group => {
 
-    result[g].forEach((team, i) =>
+    output += "🏆 BẢNG " + group + "\n";
 
-      text.push(`${i + 1}. ${team}`)
+    result[group].forEach((team, i) => {
 
-    );
+      output += (i + 1) + ". " + team + "\n";
 
-    text.push("");
+    });
+
+    output += "\n";
 
   });
 
-  navigator.clipboard.writeText(text.join("\n"))
+  if (navigator.clipboard && window.isSecureContext) {
 
-    .then(() => alert("Đã sao chép kết quả!"))
+    navigator.clipboard.writeText(output)
 
-    .catch(() => alert("Không thể sao chép kết quả."));
+      .then(() => alert("Đã sao chép kết quả thành công!"))
+
+      .catch(() => fallbackCopy(output));
+
+  } else {
+
+    fallbackCopy(output);
+
+  }
 
 }
+
+function fallbackCopy(text) {
+
+  const area = document.createElement("textarea");
+
+  area.value = text;
+
+  document.body.appendChild(area);
+
+  area.select();
+
+  try {
+
+    document.execCommand("copy");
+
+    alert("Đã sao chép kết quả!");
+
+  } catch (e) {
+
+    alert("Không sao chép được. Bro hãy thử lại.");
+
+  }
+
+  area.remove();
+
+}
+
+// LÀM MỚI
+
+function resetDraw() {
+
+  if (drawing) {
+
+    const confirmReset = confirm(
+
+      "Bro có chắc muốn dừng và làm mới lượt bốc thăm?"
+
+    );
+
+    if (!confirmReset) return;
+
+    clearTimeout(timer);
+
+  }
+
+  drawing = false;
+
+  completed = false;
+
+  result = {
+
+    A: [],
+
+    B: [],
+
+    C: [],
+
+    D: []
+
+  };
+
+  document.getElementById("drawBtn").disabled = false;
+
+  document.getElementById("copyBtn").disabled = true;
+
+  document.getElementById("teams").disabled = false;
+
+  document.getElementById("status").textContent =
+
+    "SẴN SÀNG BỐC THĂM LẠI!";
+
+  document.getElementById("drawNumber").textContent =
+
+    "CHƯA BẮT ĐẦU";
+
+  document.getElementById("currentTeam").textContent =
+
+    "🎲 VỊT ANH BADMINTON";
+
+  document.getElementById("currentGroup").textContent =
+
+    "Chờ kết quả bốc thăm...";
+
+  document.getElementById("progress").style.width = "0%";
+
+  render();
+
+}
+
+</script>
+
 </body>
 
 </html>
